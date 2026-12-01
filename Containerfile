@@ -1,4 +1,4 @@
-FROM quay.io/jupyter/all-spark-notebook:spark-4.2.0
+FROM quay.io/jupyter/all-spark-notebook:spark-4.3.0
 
 LABEL maintainer="LSIT Systems <lsitops@ucsb.edu>"
 
