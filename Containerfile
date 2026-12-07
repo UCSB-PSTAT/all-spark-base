@@ -15,6 +15,7 @@ RUN sed -i 's,URIs: http://archive.ubuntu.com/ubuntu/,URIs: https://ftp.ucsb.edu
     gfortran\
     git\
     git-lfs\
+    imagemagick\
     jq\
     less\
     libapparmor1\
@@ -57,7 +58,6 @@ RUN pip install 'jupyter-ai<3.0' openai langchain-openai && \
 
 # Consolidate Conda Installations (Python + R Packages plus any of their configs)
 RUN mamba install -y -c conda-forge --freeze-installed \
-    imagemagick\
     jupyterthemes\
     jupyterlab-git\
     jupyter-server-proxy\
