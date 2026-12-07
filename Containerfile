@@ -24,7 +24,9 @@ RUN sed -i 's,URIs: http://archive.ubuntu.com/ubuntu/,URIs: https://ftp.ucsb.edu
     libcurl4-openssl-dev\
     libfftw3-dev\
     libfontconfig1-dev\
+    libfribidi-dev\
     libglpk-dev\
+    libharfbuzz-dev\
     libnlopt-dev\
     libpq-dev\
     libssh2-1-dev\
