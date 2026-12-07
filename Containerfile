@@ -50,19 +50,21 @@ RUN sed -i 's,URIs: http://archive.ubuntu.com/ubuntu/,URIs: https://ftp.ucsb.edu
     git config --system filter.lfs.process "git-lfs filter-process" &&\
     Rscript -e "dotR <- file.path(Sys.getenv('HOME'), '.R'); if(!file.exists(dotR)){ dir.create(dotR) }; Makevars <- file.path(dotR, 'Makevars'); if (!file.exists(Makevars)){  file.create(Makevars) }; cat('\nCXX14FLAGS=-O3 -fPIC -Wno-unused-variable -Wno-unused-function', 'CXX14 = g++ -std=c++1y -fPIC', 'CXX = g++', 'CXX11 = g++', 'CC = gcc','FC = /usr/bin/gfortran', file = Makevars, sep = '\n', append = TRUE)"
 
+RUN pip install 'jupyter-ai<3.0' openai langchain-openai && \
+    sed -i 's/from typing import Any, Literal, Optional, Union/from typing import Any, Literal, Optional, Union, Dict/' /opt/conda/lib/python3.14/site-packages/jupyter_ai/models.py && \
+    sed -i 's/dict\[/Dict\[/g' /opt/conda/lib/python3.14/site-packages/jupyter_ai/models.py
+
+
 # Consolidate Conda Installations (Python + R Packages plus any of their configs)
 RUN mamba install -y -c conda-forge --freeze-installed \
     imagemagick\
-    "jupyter-ai=2.*"\
     jupyterthemes\
     jupyterlab-git\
     jupyter-server-proxy\
-    langchain-openai\
     libwebp\
     matplotlib\
     nbgitpuller\
     numpy\
-    openai\
     pandas\
     r-igraph\
     r-textshaping\
